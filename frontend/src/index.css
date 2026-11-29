@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+.handwriting-font {
+  font-family: 'Bradley Hand', 'Chalkboard SE', 'Noteworthy', cursive, sans-serif;
+}
