@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Upload, Image as ImageIcon, Volume2, Sparkles, AlertCircle, KeyRound } from 'lucide-react';
 import { ProcessResponse } from '../types';
+import { apiUrl } from '../api';
 
 interface UploadSectionProps {
   geminiConfigured: boolean;
@@ -56,7 +57,7 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
         formData.append('gemini_api_key', apiKeyOverride.trim());
       }
 
-      const res = await fetch('/api/process', {
+      const res = await fetch(apiUrl('/api/process'), {
         method: 'POST',
         body: formData,
       });

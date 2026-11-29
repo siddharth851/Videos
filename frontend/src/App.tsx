@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PenTool, UploadCloud, Eye, Film } from 'lucide-react';
+import { apiUrl } from './api';
 import { AnnotationItem, ProcessResponse } from './types';
 import { UploadSection } from './components/UploadSection';
 import { PreviewSection } from './components/PreviewSection';
@@ -14,7 +15,7 @@ export function App() {
   const [annotations, setAnnotations] = useState<AnnotationItem[]>([]);
 
   useEffect(() => {
-    fetch('/api/health')
+    fetch(apiUrl('/api/health'))
       .then((r) => r.json())
       .then((d) => {
         if (typeof d.gemini_configured === 'boolean') {

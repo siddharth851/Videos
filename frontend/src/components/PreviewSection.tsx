@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { AnnotationItem, AnnotationType, ProcessResponse } from '../types';
 import { AnnotationCanvas } from './AnnotationCanvas';
+import { apiUrl } from '../api';
 
 interface PreviewSectionProps {
   data: ProcessResponse;
@@ -148,7 +149,7 @@ export const PreviewSection: React.FC<PreviewSectionProps> = ({
           </div>
 
           <AnnotationCanvas
-            imageUrl={data.image_url}
+            imageUrl={apiUrl(data.image_url)}
             imageWidth={data.image_width}
             imageHeight={data.image_height}
             annotations={annotations}
@@ -161,7 +162,7 @@ export const PreviewSection: React.FC<PreviewSectionProps> = ({
           {/* Audio Player & Timeline */}
           <audio
             ref={audioRef}
-            src={data.audio_url}
+            src={apiUrl(data.audio_url)}
             onEnded={() => setIsPlaying(false)}
             onPause={() => setIsPlaying(false)}
             onPlay={() => setIsPlaying(true)}

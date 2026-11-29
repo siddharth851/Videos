@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Film, AlertCircle, CheckCircle2, ArrowLeft } from 'lucide-react';
 import { AnnotationItem, ExportResponse } from '../types';
+import { apiUrl } from '../api';
 
 interface ExportSectionProps {
   jobId: string;
@@ -25,7 +26,7 @@ export const ExportSection: React.FC<ExportSectionProps> = ({
     setError(null);
 
     try {
-      const res = await fetch('/api/export', {
+      const res = await fetch(apiUrl('/api/export'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -143,7 +144,7 @@ export const ExportSection: React.FC<ExportSectionProps> = ({
                 </span>
               </div>
               <a
-                href={exportResult.video_url}
+                href={apiUrl(exportResult.video_url)}
                 download={`pw_annotated_${jobId}.mp4`}
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition shadow-sm"
               >
@@ -155,7 +156,7 @@ export const ExportSection: React.FC<ExportSectionProps> = ({
             <video
               key={exportResult.video_url}
               controls
-              src={exportResult.video_url}
+              src={apiUrl(exportResult.video_url)}
               className="w-full rounded-xl border border-slate-200 bg-black max-h-[520px]"
             />
           </div>
